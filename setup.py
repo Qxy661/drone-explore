@@ -4,7 +4,7 @@ package_name = 'drone_explore'
 
 setup(
     name=package_name,
-    version='0.1.0',
+    version='0.2.0',
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/ament_index/resource_index/packages', ['resource/' + package_name]),
@@ -21,12 +21,12 @@ setup(
     license='MIT',
     entry_points={
         'console_scripts': [
-            'mapper_3d = drone_explore.mapper_3d:main',
-            'explorer = drone_explore.explorer:main',
-            'planner_3d = drone_explore.planner_3d:main',
-            'flight_controller = drone_explore.flight_controller:main',
-            'perception = drone_explore.perception:main',
-            'visualizer = drone_explore.visualizer:main',
+            'mapper_3d = drone_explore.nodes.mapper_node:main',
+            'explorer = drone_explore.nodes.explorer_node:main',
+            'planner_3d = drone_explore.nodes.planner_node:main',
+            'flight_controller = drone_explore.nodes.flight_controller_node:main',
+            'perception = drone_explore.nodes.perception_node:main',
+            'visualizer = drone_explore.nodes.visualizer_node:main',
         ],
     },
 )

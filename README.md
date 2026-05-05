@@ -200,35 +200,58 @@ MAVROS 接口，控制无人机按规划路径飞行。
 
 ```
 drone-explore/
-├── README.md                    # 本文件
-├── package.xml                  # ROS2 包配置
-├── setup.py                     # Python 包配置
-├── setup.cfg
-├── resource/
+├── README.md
+├── package.xml / setup.py       # ROS2 包配置
 ├── launch/
-│   └── explore.launch.py       # 探索系统启动文件
-├── drone_explore/
-│   ├── __init__.py
-│   ├── mapper_3d.py            # 3D 占用栅格建图
-│   ├── explorer.py             # Frontier 探索决策
-│   ├── planner_3d.py           # 3D 路径规划
-│   ├── flight_controller.py    # 飞行控制器
-│   ├── perception.py           # 深度相机感知
-│   └── visualizer.py           # Web 可视化服务
-├── web/
-│   ├── index.html              # 可视化页面
-│   ├── app.js                  # Three.js 3D 渲染
-│   └── style.css
+│   └── explore.launch.py        # 探索系统启动文件
 ├── config/
-│   └── explore_params.yaml     # 参数配置
-├── test/
-│   ├── test_mapper_3d.py       # 建图测试
-│   ├── test_explorer.py        # 探索测试
-│   ├── test_planner_3d.py      # 规划测试
-│   └── test_perception.py      # 感知测试
+│   └── explore_params.yaml      # 参数配置
+├── drone_explore/
+│   ├── __init__.py              # 公共 API 导出
+│   ├── types.py                 # 共享类型定义和常量
+│   ├── core/                    # 纯算法模块（无 ROS 依赖）
+│   │   ├── occupancy_grid.py    # OccupancyGrid3D — 3D 占用栅格
+│   │   ├── frontier.py          # Frontier 探测 + 评估
+│   │   ├── rrt_star.py          # RRTStar3D — 3D 路径规划
+│   │   ├── path_smoothing.py    # Bezier 平滑 + Douglas-Peucker 简化
+│   │   └── perception.py        # 体素降采样 + 地面分割 + DBSCAN
+│   ├── nodes/                   # ROS2 节点封装
+│   │   ├── mapper_node.py       # Mapper3DNode
+│   │   ├── explorer_node.py     # ExplorerNode
+│   │   ├── planner_node.py      # Planner3DNode
+│   │   ├── flight_controller_node.py  # FlightControllerNode
+│   │   ├── perception_node.py   # PerceptionNode
+│   │   └── visualizer_node.py   # VisualizerNode
+│   └── utils/
+│       └── helpers.py           # 共享工具函数
+├── web/                         # Three.js 可视化前端
+├── test/                        # 77 个单元测试
+│   ├── conftest.py
+│   ├── test_mapper_3d.py        # 19 tests
+│   ├── test_explorer.py         # 10 tests
+│   ├── test_planner_3d.py       # 17 tests
+│   ├── test_perception.py       # 12 tests
+│   ├── test_flight_controller.py # 7 tests
+│   ├── test_visualizer.py       # 4 tests
+│   └── test_utils.py            # 7 tests
 └── docs/
-    └── algorithm.md            # 算法详解
+    └── algorithm.md             # 算法详解
 ```
+
+### 架构设计
+
+模块分为三层，实现**算法与 ROS2 解耦**：
+
+| 层 | 目录 | 职责 | ROS2 依赖 |
+|----|------|------|-----------|
+| **Core** | `drone_explore/core/` | 纯算法实现，可独立测试 | 无 |
+| **Nodes** | `drone_explore/nodes/` | ROS2 节点封装，订阅/发布 | 有 |
+| **Utils** | `drone_explore/utils/` | 共享工具函数 | 无 |
+
+这种分层使得：
+- 核心算法可在无 ROS2 环境下运行和测试
+- 单元测试直接测试算法逻辑，不依赖 ROS2 运行时
+- 算法模块可复用到其他框架（如直接 Python 脚本）
 
 ## 许可证
 

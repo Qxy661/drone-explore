@@ -2,7 +2,7 @@
 
 本文档详细说明 drone-explore 中使用的核心算法及其理论基础。
 
-## 1. 3D 占用栅格建图 (mapper_3d)
+## 1. 3D 占用栅格建图 (core/occupancy_grid.py)
 
 ### 理论基础
 
@@ -39,7 +39,7 @@ P(occupied) = 1 - 1/(1 + exp(l))
 参考：FUEL [1] 的 Frontier Information Structure (FIS) 采用增量维护，
 我们简化为每帧全量检测。
 
-## 2. Frontier 探索决策 (explorer)
+## 2. Frontier 探索决策 (core/frontier.py)
 
 ### 探索策略
 
@@ -69,7 +69,7 @@ score = w_info * info_gain_norm + w_dist * (1 - dist_norm) - w_revisit * visit_c
 使用简单的基于距离的聚类：将距离小于阈值的前沿点归为同一集群。
 集群的质心作为探索目标点。
 
-## 3. 3D 路径规划 (planner_3d)
+## 3. 3D 路径规划 (core/rrt_star.py + core/path_smoothing.py)
 
 ### RRT* 算法
 
@@ -104,7 +104,7 @@ r = min(search_radius, gamma * (log(n+1) / (n+1))^(1/d))
 在 B-spline 平滑前先用 Douglas-Peucker 算法简化路径，
 减少控制点数量，提高平滑效果。
 
-## 4. 深度相机感知 (perception)
+## 4. 深度相机感知 (core/perception.py)
 
 ### 点云处理流水线
 
@@ -126,7 +126,7 @@ Density-Based Spatial Clustering of Applications with Noise。
 3. 递归扩展聚类（密度可达的点归入同一聚类）
 4. 不属于任何聚类的点为噪声
 
-## 5. 飞行控制 (flight_controller)
+## 5. 飞行控制 (nodes/flight_controller_node.py)
 
 ### 状态机
 
