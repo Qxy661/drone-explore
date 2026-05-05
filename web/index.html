@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone Explore — 3D Visualization</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container">
+        <canvas id="canvas3d"></canvas>
+        <div id="overlay">
+            <div id="status">
+                <h3>Drone Explore</h3>
+                <div>Phase: <span id="phase">IDLE</span></div>
+                <div>Position: <span id="pos">0, 0, 0</span></div>
+                <div>Frontiers: <span id="frontiers">0</span></div>
+                <div>Map updates: <span id="updates">0</span></div>
+                <div>Obstacles: <span id="obstacles">0</span></div>
+            </div>
+            <div id="controls">
+                <button onclick="resetCamera()">Reset Camera</button>
+                <button onclick="toggleGrid()">Toggle Grid</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+/**:
+  ros__parameters:
+    # === Mapper 3D ===
+    map_resolution: 0.2          # 体素分辨率 (m)
+    map_size_x: 50.0             # 地图 X 方向半径 (m)
+    map_size_y: 50.0             # 地图 Y 方向半径 (m)
+    map_size_z: 10.0             # 地图 Z 方向高度 (m)
+    prob_hit: 0.7                # 占据概率更新 - 命中
+    prob_miss: 0.4               # 占据概率更新 - 未命中
+    clamp_min: 0.12              # 概率下限
+    clamp_max: 0.97              # 概率上限
+    occupancy_threshold: 0.5     # 占据判定阈值
+
+    # === Explorer ===
+    frontier_min_size: 5         # 最小前沿点数
+    info_gain_weight: 1.0        # 信息增益权重
+    distance_weight: 0.5         # 距离权重
+    revisit_penalty: 0.3         # 重复访问惩罚
+
+    # === Planner 3D ===
+    planner_resolution: 0.5      # 规划分辨率 (m)
+    max_iterations: 5000         # RRT* 最大迭代次数
+    step_size: 1.0               # RRT* 步长 (m)
+    goal_bias: 0.1               # 目标偏向概率
+    goal_threshold: 1.0          # 到达目标判定距离 (m)
+    search_radius: 3.0           # RRT* 搜索半径 (m)
+    smoothing_epsilon: 0.5       # Douglas-Peucker 简化阈值
+
+    # === Flight Controller ===
+    cruise_altitude: 3.0         # 巡航高度 (m)
+    max_velocity: 2.0            # 最大速度 (m/s)
+    max_tilt: 0.3                # 最大倾斜角 (rad)
+    position_threshold: 0.5      # 到达航点判定距离 (m)
+    takeoff_altitude: 2.0        # 起飞高度 (m)
+
+    # === Perception ===
+    voxel_downsample_size: 0.05  # 点云降采样体素大小 (m)
+    ground_threshold: 0.2        # 地面分割高度阈值 (m)
+    dbscan_eps: 0.5              # DBSCAN 邻域半径 (m)
+    dbscan_min_points: 10        # DBSCAN 最小点数
+
+    # === Visualizer ===
+    web_port: 8080               # Web 服务端口
+    update_rate: 5.0             # 状态推送频率 (Hz)
